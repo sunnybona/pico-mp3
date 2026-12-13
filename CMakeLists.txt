@@ -47,5 +47,15 @@ target_link_libraries(sd_test
 target_compile_definitions(sd_test PRIVATE USE_PRINTF) 
 pico_mp3_executable(sd_test)
 
+# example : mount sd card and print mp3 header(s)
+add_executable(mp3_info EXCLUDE_FROM_ALL examples/mp3_info.c hw_config.c)
+target_link_libraries(mp3_info
+  pico_stdlib 
+  no-OS-FatFS-SD-SDIO-SPI-RPi-Pico
+)
+# library diagnostics (optional)
+target_compile_definitions(mp3_info PRIVATE USE_PRINTF) 
+pico_mp3_executable(mp3_info)
+
 
 
