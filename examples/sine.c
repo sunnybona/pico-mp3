@@ -94,8 +94,9 @@ int main() {
     struct audio_buffer *buffer = take_audio_buffer(ap, true);
     int16_t *samples = (int16_t *) buffer->buffer->bytes;
     for (uint i = 0; i < buffer->max_sample_count; ++i) {
-      uint16_t data = (vol * sine_wave_table[pos >> 16u]) >> 8u;
+      int16_t data = (vol * sine_wave_table[pos >> 16u]) >> 8u;
 
+      // channels are interleaved, store sine wave in each channel
       samples[2*i]    = data;
       samples[2*i+1]  = data;
       pos += step;

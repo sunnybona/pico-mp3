@@ -1,6 +1,11 @@
 /* sd_test.c
-Copyright (c) 2026 Daniel Monahan
-
+ * This example reads files present on an SD card (SDHC or SDXC, does not work on SDSC).
+ *
+ * Wire up the SD module using the pinout in "config.h", open a serial port, and
+ * press any key on the keyboard to list the files present on the card.
+ *
+ * Copyright (c) 2026 Daniel Monahan
+ * 
 */
 
 #include <stdio.h>
