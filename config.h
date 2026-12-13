@@ -1,4 +1,5 @@
 // pinout + definitions for mp3 player app
+#pragma once
 
 #define I2S_HZ 44100 /* HZ */
 
