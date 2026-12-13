@@ -1,4 +1,6 @@
-
+tags
 build/
 session.vim
 private/
+.ordna/
+tasks/
