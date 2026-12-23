@@ -34,7 +34,7 @@ static int16_t sine_wave_table[SINE_WAVE_TABLE_LEN];
 struct audio_buffer_pool *init_audio() {
   static audio_format_t audio_format = {
     .format         = AUDIO_BUFFER_FORMAT_PCM_S16, /* from audio.h ?? */
-    .sample_freq    = 24000,  /* maybe I2S_HZ = 44.1kHz should be used */
+    .sample_freq    = I2S_HZ,   /* 之前硬编码 24000，config.h 的 I2S_HZ 是死宏 */  /* maybe I2S_HZ = 44.1kHz should be used */
     .channel_count  = 2,
   };
 
@@ -51,7 +51,7 @@ struct audio_buffer_pool *init_audio() {
   struct audio_i2s_config config = {
     .data_pin       = PICO_AUDIO_I2S_DATA_PIN,
     .clock_pin_base = PICO_AUDIO_I2S_CLOCK_PIN_BASE,
-    .dma_channel    = dma_claim_unused_channel(true),
+    .dma_channel    = 0,   /* 由 audio_i2s_setup 内部 dma_channel_claim()，这里不能再预先 claim */
     .pio_sm         = 0,
   };
 
@@ -108,3 +108,5 @@ int main() {
   puts("\n");
   return 0;
 }
+
+

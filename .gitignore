@@ -4,3 +4,30 @@ session.vim
 private/
 .ordna/
 tasks/
+
+# 构建产物
+*.uf2
+*.elf
+*.bin
+*.hex
+*.dis
+
+# 本机实验用的素材 / 大文件，不入库
+audio/
+lib/minimp3/
+lib/libmad/
+demo_clip.mp3
+examples/demo_clip.h
+examples/mp3_player.c
+examples/mp3_player_flash.c
+examples/mp3_player_helix.c
+examples/mp3_player_libmad.c
+examples/pcm_player.c
+examples/wav_player.c
+examples/sd_seed.c
+examples/sd_seed30.c
+examples/sd_probe.c
+
+# 本机诊断用测试代码
+test/
+tools_gen_clip.py

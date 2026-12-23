@@ -23,13 +23,25 @@ https://github.com/danielkm-ee/pico-mp3
 #include "config.h"     /* config for pico-mp3 */
 #include "hw_config.h"
 
+/* SD 卡 SPI 时钟分频：125 MHz / SD_BAUD_DIV
+ * 8 → 15.6 MHz（原值，读卡正常）；32 → 3.9 MHz（写入更稳） */
+#ifndef SD_BAUD_DIV
+#define SD_BAUD_DIV 8
+#endif
+
 /* hardware SPI object */
 static spi_t spi = {
     .hw_inst = spi0,
     .sck_gpio = SD_SCLK, 
     .mosi_gpio = SD_MOSI,
     .miso_gpio = SD_MISO,
-    .baud_rate = 125 * 1000 * 1000 / 8  // 15625000 Hz
+    .baud_rate = 125 * 1000 * 1000 / SD_BAUD_DIV,
+    /* SD 驱动默认会 dma_claim_unused_channel() 抢到通道 0、1，
+       而 audio_i2s_setup() 硬 claim 通道 0 → hw_claim_or_assert panic（中断关闭，串口无声，表现为整机死住）。
+       这里把 SD 固定到 2、3，给 I2S 留出 0。 */
+    .use_static_dma_channels = true,
+    .tx_dma = 2,
+    .rx_dma = 3
     //.baud_rate = 125 * 1000 * 1000 / 6  // 20833333 Hz
     //.baud_rate = 125 * 1000 * 1000 / 4  // 31250000 Hz
     //.baud_rate = 125 * 1000 * 1000 / 2  // 62500000 Hz
